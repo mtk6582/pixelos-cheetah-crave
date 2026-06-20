@@ -1,14 +1,14 @@
 # PixelOS for Google Pixel 7 Pro (cheetah)
 
-Конфигурация удалённой сборки PixelOS 16 для Pixel 7 Pro на Crave.io.
+Конфигурация удалённой сборки PixelOS 16 QPR2 для Pixel 7 Pro на Crave.io.
 
 ## Состав
 
-- официальный manifest PixelOS, ветка `sixteen`;
+- официальный manifest PixelOS, ветка `sixteen-qpr2`;
 - device trees `cheetah`, `pantah`, `gs201`, `gs-common`;
 - prebuilt kernels `pantah-kernels`;
 - proprietary blobs для `cheetah`;
-- автоматическое подключение конфигурации PixelOS к product `aosp_cheetah` и запуск `mka bacon`.
+- автоматическое подключение конфигурации PixelOS к product `aosp_cheetah` и запуск `m pixelos`.
 
 ## Настройка проекта Crave
 

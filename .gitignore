@@ -1,3 +1,5 @@
 pixelos/
 *.log
 .DS_Store
+crave.conf
+crave-*.bin

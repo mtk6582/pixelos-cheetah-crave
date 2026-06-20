@@ -10,8 +10,8 @@ cd "$source_dir"
 
 if [[ ! -d .repo ]]; then
   repo init \
-    -u https://github.com/PixelOS-AOSP/manifest.git \
-    -b sixteen \
+    -u https://github.com/PixelOS-AOSP/android_manifest.git \
+    -b sixteen-qpr2 \
     --git-lfs
 fi
 
@@ -23,9 +23,9 @@ repo sync -c --force-sync --no-clone-bundle --no-tags -j"$jobs"
 
 set +u
 source build/envsetup.sh
-lunch aosp_cheetah-bp2a-userdebug
+breakfast cheetah
 set -u
 
-mka bacon -j"$jobs"
+m pixelos -j"$jobs"
 
 echo "Build artifacts: $source_dir/out/target/product/cheetah"
