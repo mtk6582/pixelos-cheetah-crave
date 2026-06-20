@@ -10,25 +10,52 @@
 - proprietary blobs для `cheetah`;
 - автоматическое подключение конфигурации PixelOS к product `aosp_cheetah` и запуск `mka bacon`.
 
-## Запуск на Crave
+## Настройка проекта Crave
+
+В разделе **Projects → Create Project** укажите:
+
+| Поле | Значение |
+|---|---|
+| Project Name | `PixelOS-cheetah` |
+| Source Provider | `Git` |
+| Source URL | `https://github.com/mtk6582/pixelos-cheetah-crave.git` |
+| Branch | `main` |
+| Pull Submodules | выключено |
+| Platform | `Linux` |
+| Command Shell | `/bin/bash` |
+| Build Command | `./build-crave.sh` |
+
+В качестве Build Image выберите доступный в вашей команде образ для сборки
+Android/AOSP. Он должен содержать JDK 21, `repo`, Git LFS и стандартные
+зависимости AOSP.
+
+Рекомендуемые Build Artifacts:
+
+```text
+pixelos/out/target/product/cheetah/*.zip
+pixelos/out/target/product/cheetah/*.img
+pixelos/out/target/product/cheetah/*.json
+```
+
+## Ручной запуск на Crave
 
 Клонируйте этот репозиторий в рабочем задании Crave и выполните:
 
 ```bash
 chmod +x build-crave.sh scripts/configure-cheetah.sh
-./build-crave.sh "$HOME/pixelos"
+./build-crave.sh
 ```
 
 Можно задать число потоков явно:
 
 ```bash
-JOBS=32 ./build-crave.sh "$HOME/pixelos"
+JOBS=32 ./build-crave.sh
 ```
 
 Готовые файлы появятся в:
 
 ```text
-$HOME/pixelos/out/target/product/cheetah
+pixelos/out/target/product/cheetah
 ```
 
 ## Примечания
